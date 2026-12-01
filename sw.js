@@ -1,5 +1,5 @@
 // Offline-Speicher für die App-Dateien. Bei Änderungen VERSION erhöhen.
-const VERSION = 'zyklus-v1';
+const VERSION = 'zyklus-v2';
 const FILES = ['./', './index.html', './app.js', './auswertung.js', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

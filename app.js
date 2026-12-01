@@ -507,7 +507,7 @@
         <p style="margin-top:0">Löscht alle Einträge und Einstellungen auf diesem Gerät. Das lässt sich nicht rückgängig machen.</p>
         <button class="btn danger" id="wipe">Alle Daten löschen</button>
       </div>
-      <div class="hint" style="text-align:center">Zyklus · Version 1.0</div>`;
+      <div class="hint" style="text-align:center">Kalender · Version 1.1</div>`;
     $('#messort').onchange = e => { s.messort = e.target.value; saveSettings(); toast('Messort gespeichert'); };
     $('#addTag').onclick = () => {
       const v = $('#newTag').value.trim(); if (!v) return;
@@ -543,7 +543,7 @@
   }
   async function exportJSON() {
     const data = { app: 'zyklus', version: 1, exported: new Date().toISOString(), days: Object.values(state.days), settings: state.settings };
-    const ok = await deliver(`zyklus-sicherung-${todayStr()}.json`, JSON.stringify(data, null, 1), 'application/json');
+    const ok = await deliver(`kalender-sicherung-${todayStr()}.json`, JSON.stringify(data, null, 1), 'application/json');
     if (ok) { state.settings.lastBackup = new Date().toISOString(); saveSettings(); toast('Sicherung erstellt'); render(); }
   }
   function exportCSV() {
@@ -553,7 +553,7 @@
       const x = state.index[d], dd = state.days[d];
       return [d, x ? x.ev.cycle.nr : '', x ? x.cd : '', dd.temp != null ? fmtT(dd.temp) : '', dd.time || '', dd.exclude ? 'ja' : '', (dd.tags || []).join(', '), dd.bleeding && dd.bleeding !== 'keine' ? dd.bleeding : '', dd.mucus ? A.MUCUS_LABEL[dd.mucus] : '', dd.sexP ? 'ja' : '', dd.sexU ? 'ja' : '', x && x.ev.phase[d] ? PHASE_SHORT[x.ev.phase[d]] : '', dd.note || ''].map(q).join(';');
     });
-    deliver(`zyklus-${todayStr()}.csv`, '﻿' + [head.join(';')].concat(rows).join('\r\n'), 'text/csv');
+    deliver(`kalender-${todayStr()}.csv`, '﻿' + [head.join(';')].concat(rows).join('\r\n'), 'text/csv');
   }
   $('#importFile').addEventListener('change', async e => {
     const f = e.target.files[0]; e.target.value = ''; if (!f) return;

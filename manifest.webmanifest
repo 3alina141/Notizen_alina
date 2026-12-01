@@ -1,7 +1,7 @@
 {
-  "name": "Zyklus",
-  "short_name": "Zyklus",
-  "description": "Persönliches Zyklustagebuch nach der symptothermalen Methode",
+  "name": "Kalender",
+  "short_name": "Kalender",
+  "description": "Persönlicher Kalender",
   "lang": "de",
   "start_url": "./",
   "scope": "./",
