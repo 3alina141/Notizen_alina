@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zyklus</title>
+<meta name="theme-color" content="#7a4e8c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Zyklus">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root {
+  --bg: #faf8f6; --card: #fff; --ink: #2b2530; --muted: #7b7380; --line: #e7e1e4;
+  --accent: #7a4e8c; --accent-soft: #efe6f3;
+  --u1: #e2f1e0; --f: #fbe3e3; --abends: #fbefc9; --u2: #dcebf7;
+  --blood: #c0392b; --ovu: #8e44ad;
+  --m-t: #b9b4b8; --m-o: #9d979b; --m-f: #8ec5e8; --m-S: #3f8fd2; --m-Sp: #1d4f91;
+  --radius: 14px;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+header.top { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: calc(10px + env(safe-area-inset-top)) 16px 8px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--line); }
+header.top h1 { font-size: 18px; margin: 0; flex: 1; }
+.iconbtn { border: 0; background: none; font-size: 22px; padding: 6px 8px; color: var(--ink); border-radius: 10px; cursor: pointer; }
+.iconbtn:active { background: var(--line); }
+main { padding: 12px 14px; max-width: 720px; margin: 0 auto; }
+nav.tabs { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: var(--card); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); z-index: 10; }
+nav.tabs button { flex: 1; border: 0; background: none; padding: 8px 0 10px; font-size: 12px; color: var(--muted); display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
+nav.tabs button svg { width: 24px; height: 24px; }
+nav.tabs button.active { color: var(--accent); font-weight: 600; }
+.card { background: var(--card); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.04); border: 1px solid var(--line); }
+.card h2 { font-size: 15px; margin: 0 0 10px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+.daynav { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+.daynav .title { flex: 1; text-align: center; }
+.daynav .title strong { display: block; font-size: 18px; }
+.daynav .title span { font-size: 14px; color: var(--muted); }
+.status { display: inline-block; padding: 3px 10px; border-radius: 99px; font-size: 13px; font-weight: 600; margin-top: 4px; }
+.ph-u1 { background: var(--u1); } .ph-f { background: var(--f); } .ph-abends { background: var(--abends); } .ph-u2 { background: var(--u2); } .ph-none { background: var(--line); }
+.row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+label.field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+input.temp { font-size: 34px; width: 150px; padding: 6px 10px; border: 1.5px solid var(--line); border-radius: 12px; text-align: center; color: var(--ink); background: #fff; }
+input.temp.invalid { border-color: var(--blood); }
+input[type=time] { font-size: 20px; padding: 10px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); }
+.unit { font-size: 22px; color: var(--muted); padding-bottom: 14px; }
+.hint { font-size: 13px; color: var(--muted); margin-top: 8px; }
+.warn { font-size: 13px; color: #9a5b00; background: #fff4de; border-radius: 10px; padding: 8px 10px; margin-top: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { border: 1.5px solid var(--line); background: #fff; border-radius: 99px; padding: 7px 13px; font-size: 14px; cursor: pointer; color: var(--ink); }
+.chip.on { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px; }
+.opt { border: 1.5px solid var(--line); background: #fff; border-radius: 12px; padding: 8px 6px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 13px; color: var(--ink); }
+.opt b { font-size: 15px; }
+.opt small { color: var(--muted); font-size: 11.5px; line-height: 1.25; }
+.opt.on { border-color: var(--accent); background: var(--accent-soft); }
+.mbadge { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; height: 30px; padding: 0 6px; border-radius: 99px; color: #fff; font-weight: 700; font-size: 14px; }
+.m-t { background: var(--m-t); } .m-o { background: var(--m-o); } .m-f { background: var(--m-f); } .m-S { background: var(--m-S); } .m-Sp { background: var(--m-Sp); }
+textarea { width: 100%; min-height: 70px; border: 1.5px solid var(--line); border-radius: 12px; padding: 10px; font: inherit; resize: vertical; background: #fff; color: var(--ink); }
+.switch { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 15px; cursor: pointer; }
+.switch input { width: 22px; height: 22px; accent-color: var(--accent); }
+.btn { border: 0; background: var(--accent); color: #fff; padding: 11px 16px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; }
+.btn.secondary { background: var(--accent-soft); color: var(--accent); }
+.btn.danger { background: #fbe3e3; color: var(--blood); }
+.btn.small { padding: 7px 12px; font-size: 14px; }
+.banner { background: #fff4de; border: 1px solid #f1d9a6; border-radius: var(--radius); padding: 12px; margin-bottom: 12px; display: flex; gap: 10px; align-items: center; font-size: 14px; }
+.banner span { flex: 1; }
+/* Kalender */
+.calhead { display: flex; align-items: center; margin-bottom: 8px; }
+.calhead strong { flex: 1; text-align: center; font-size: 17px; }
+.calgrid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; }
+.calgrid .wd { text-align: center; font-size: 12px; color: var(--muted); padding: 4px 0; }
+.cell { min-height: 64px; border-radius: 10px; background: #fff; border: 1px solid var(--line); padding: 3px 3px 2px; display: flex; flex-direction: column; cursor: pointer; position: relative; }
+.cell.out { opacity: .35; }
+.cell.today { outline: 2px solid var(--accent); outline-offset: -1px; }
+.cell.ph-u1 { background: var(--u1); } .cell.ph-f { background: var(--f); } .cell.ph-abends { background: var(--abends); } .cell.ph-u2 { background: var(--u2); }
+.cell .num { font-size: 14px; font-weight: 600; line-height: 1.1; }
+.cell .cd { font-size: 10px; color: var(--muted); line-height: 1.2; white-space: nowrap; }
+.cell .cd.start { color: var(--blood); font-weight: 700; }
+.cell .icons { display: flex; flex-wrap: wrap; gap: 1px; margin-top: auto; align-items: center; }
+.cell .icons svg { width: 14px; height: 14px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 13px; color: var(--muted); margin-top: 12px; }
+.legend > span { display: inline-flex; align-items: center; gap: 5px; }
+.legend .sw { width: 16px; height: 16px; border-radius: 4px; border: 1px solid var(--line); }
+.legend svg { width: 16px; height: 16px; }
+/* Kurve */
+.cyclesel { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; }
+.cyclesel select { flex: 1; font-size: 15px; padding: 8px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); }
+.chartbox { position: relative; }
+.chartbox .yaxis { position: absolute; left: 1px; top: 1px; pointer-events: none; border-radius: 12px 0 0 12px; }
+.chartwrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.chartwrap svg { display: block; }
+.summary p { margin: 6px 0; }
+.summary .ok { color: #2e7d32; font-weight: 600; }
+table.info { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.info td, table.info th { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; vertical-align: top; }
+.info-text p, .info-text li { font-size: 15px; }
+.info-text h3 { font-size: 16px; margin: 16px 0 6px; }
+.stat { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 15px; }
+.stat b { text-align: right; }
+.empty { color: var(--muted); text-align: center; padding: 30px 10px; }
+.toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); transform: translateX(-50%); background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 99px; font-size: 14px; z-index: 20; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.show { opacity: .92; }
+.taglist { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.taglist .chip button { border: 0; background: none; color: var(--muted); margin-left: 4px; font-size: 14px; cursor: pointer; padding: 0; }
+input.text { font-size: 15px; padding: 9px 10px; border: 1.5px solid var(--line); border-radius: 10px; flex: 1; min-width: 0; }
+select.text { font-size: 15px; padding: 9px 10px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1 id="pageTitle">Heute</h1>
+  <button class="iconbtn" id="settingsBtn" aria-label="Einstellungen">⚙︎</button>
+</header>
+<main id="view"></main>
+<nav class="tabs">
+  <button data-tab="heute" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Heute</button>
+  <button data-tab="kalender"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Kalender</button>
+  <button data-tab="kurve"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-7"/></svg>Kurve</button>
+  <button data-tab="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>Info</button>
+</nav>
+<div class="toast" id="toast"></div>
+<input type="file" id="importFile" accept="application/json,.json" hidden>
+<script src="auswertung.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
